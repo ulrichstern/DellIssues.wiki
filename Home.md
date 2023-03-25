@@ -2,7 +2,7 @@
 
 System board and BIOS issues with Dell machines.
 
-### Why?
+### Reason for this write-up
 
 I used to be a fan of Dell machines -- we purchased 12 Dell XPS desktops over the years in our [neurobio lab](https://www.rebeccayang.org/) as lab servers, but the recent **XPS 8940 and 8950 have been unreliable** enough that I am considering switching vendor.  Reliability is quite important for us since the machines often control experiments running over multiple hours or even days, and a crash can set a project back for multiple weeks since it can cause data loss for many experimental animals (fruit flies in our case) that take time to grow.
 
@@ -21,13 +21,13 @@ Our data in support of this conclusion is relatively good:
 * the freezes happened for all of the machines using 11th-gen CPUs and under different versions of Ubuntu, 18.04, 20.04, and 22.04.
 * after downgrading two of the machines to 10th-gen CPUs (i9-10900K), the freezes on them never reoccurred.
 * maybe half of the freezes happened without user interaction during experiments, when fruit flies were tracked in real-time using multiple USB webcams causing relatively high USB load; most of the remaining freezes happened upon (USB) mouse movement, often to wake up the screen prior to attempting to log in.
-  * due to the clear temporal correlation with mouse movement in a sufficiently large number of freezes, an issue with USB handling on XPS 8940 with 11th-gen CPUs seems likely the root cause of the freezes.  In addition, we did not downgrade one of the XPS 8940 to a 10th-gen CPU since it is not used for tracking; the machine has never frozen under weeks of heavy load analyzing genomic sequencing data when being used remotely, but it has frozen under both minimal and heavy load with user interaction (mouse and keyboard usage).
+  * due to the clear temporal correlation with mouse movement in a sufficiently large number of freezes, an issue with USB handling on XPS 8940 with 11th-gen CPUs seems likely the root cause of the freezes.  In addition, we did not downgrade one of the XPS 8940 to a 10th-gen CPU since it is not used for tracking; the machine has never frozen under weeks of heavy load analyzing genomic sequencing data when operated remotely, but it has frozen under both minimal and heavy load with local user interaction (mouse and keyboard).
   * /var/log/syslog never contained any info that looked like an Ubuntu kernel issue is to blame for the freeze, regardless of Ubuntu version.
-* it seems likely (my guess: >80%) Dell's BIOS is the root cause of the freezes, since this seems more likely than alternative explanations like a bug in Intel's 11th-gen CPUs or a bug in _all three_ versions of Ubuntu we use.
+* it seems likely (my guess: >80%) Dell's BIOS is the root cause of the freezes, since this seems more likely than alternative explanations like a bug in Intel's 11th-gen CPUs or a bug in _all three_ versions of Ubuntu we use or used on the machines.
 
 ### XPS 8950
 
-The XPS 8950 may have a **system board issue that causes sporadic memory errors**, which, of course, can cause crashes, data corruption, etc.  I am not certain this is limited to our particular machine (we have only a single XPS 8950) or a design flaw in the system board.
+The XPS 8950 may have a **system board issue that causes sporadic memory errors**, which, of course, can cause crashes, data corruption, etc.  It is unclear whether this is limited to our particular machine (we have only a single XPS 8950) or a design flaw in the system board.
 
 Here the supporting data:
 * I have been running [MemTest86](https://www.memtest86.com/) on the machine since we bought it.  MemTest86 regularly identifiers memory errors -- sometimes after running less than day, sometimes after multiple days.
