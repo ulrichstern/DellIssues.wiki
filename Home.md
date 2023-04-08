@@ -35,7 +35,7 @@ Here the supporting data:
   * the errors appear at random locations.
   * MemTest86 has high confidence these types of errors are real -- "intermittent errors are without exception valid" ([source](https://www.memtest86.com/troubleshooting.htm#errors)).
   * due to the high reliability requirements of our applications, a memory error every few days rules out the machine.
-  * for a partial log of the detected errors, see [[XPS 8950]].
+  * for a detailed log of the errors detected in 2023, see [[XPS 8950]].
 * to rule out an issue with the original memory modules in the machine, I replaced them with an [XPS 8950-compatible](https://www.crucial.com/compatible-upgrade-for/dell/xps-8950) Crucial module ([CT16G48C40U5](https://www.amazon.com/gp/product/B09HW2JNHX/)), but this did not solve the issue.
 * the memory speed dropped to about 17.8 GB/s starting with BIOS 1.7.0 from about 24.4 GB/s with earlier BIOS versions.  The slower speed did not solve the issue.
   * I regularly check for and install BIOS updates, hoping the issue is fixable this way ([MemTest86: How do I fix the memory errors?](https://www.memtest86.com/troubleshooting.htm#fix)).  With the currently latest BIOS 1.11.1, the issue still occurs, see [[XPS 8950]].
