@@ -31,7 +31,7 @@ Our data in support of this conclusion is relatively good:
 The XPS 8950 may have a **system board issue that causes sporadic memory errors**, which, in turn, can cause crashes, data corruption, etc.  It is unclear whether this is limited to our particular machine (we have only a single XPS 8950) or a design flaw in the system board.
 
 Here the supporting data:
-* I have been running [MemTest86](https://www.memtest86.com/) on the machine for the majority of the time since we bought it.  MemTest86 regularly identifiers memory errors -- sometimes after running less than day, sometimes after multiple days.
+* I have been running [MemTest86](https://www.memtest86.com/) on the machine for the majority of the time since we bought it in May 2022.  MemTest86 regularly identifiers memory errors -- sometimes after running less than day, sometimes after multiple days.
   * the errors appear at random locations.
   * MemTest86 has high confidence these types of errors are real -- "intermittent errors are without exception valid" ([source](https://www.memtest86.com/troubleshooting.htm#errors)).
   * due to the high reliability requirements of our applications, a memory error every few days rules out the machine.
